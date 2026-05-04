@@ -137,12 +137,3 @@ LLMEngine
 - **Benchmark TBT 的 before 窗口混入了 TTFT 样本**：p99 偏大是测量问题，非系统问题
 - **Write-back 流量对 burst 场景仍有可观开销**：chunked prefill 缓解但未根治，可考虑 lazy write-back
 
----
-
-## 7. 下一步（Week 4 候选方向）
-
-按 4090 单机收益排序：
-1. **真正的 admission control + 精细 cache-aware**：利用 chunked prefill 下 waiting 队列持续有候选的特性
-2. **FP8 KV cache**：显存翻倍，间接提升命中率
-3. **Preemption 路径完善**：覆盖 chunked allocation 失败的边缘情况
-4. Radix tree（单机 4090 收益相对有限，除非跟 SGLang 直接对标）
