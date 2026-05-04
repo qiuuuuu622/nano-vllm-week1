@@ -1,0 +1,105 @@
+{
+  "model": "/home/ubuntu/huggingface/Qwen3-0.6B",
+  "tp_size": 1,
+  "block_size": 256,
+  "dtype": "bf16",
+  "reuse_count": 10,
+  "swap_overhead_ms": 0.05,
+  "kv_params": {
+    "num_layers": 28,
+    "num_kv_heads_per_rank": 8,
+    "head_dim": 128
+  },
+  "kv_bytes_per_block": 29360128,
+  "rows": [
+    {
+      "prefix_len": 256,
+      "num_blocks": 1,
+      "kv_mb": 28.0,
+      "h2d_ms": 2.2820160150527955,
+      "d2h_ms": 4.045017528533935,
+      "recompute_ms": 17.286246871948244,
+      "swap_effective_ms": 2.736517767906189,
+      "speedup": 6.316877264485877,
+      "decision": "SWAP"
+    },
+    {
+      "prefix_len": 512,
+      "num_blocks": 2,
+      "kv_mb": 56.0,
+      "h2d_ms": 8.475571060180664,
+      "d2h_ms": 47.920832824707034,
+      "recompute_ms": 17.106822204589843,
+      "swap_effective_ms": 13.31765434265137,
+      "speedup": 1.2845221661748056,
+      "decision": "SWAP"
+    },
+    {
+      "prefix_len": 1024,
+      "num_blocks": 4,
+      "kv_mb": 112.0,
+      "h2d_ms": 18.471692657470705,
+      "d2h_ms": 85.16087188720704,
+      "recompute_ms": 17.856934356689454,
+      "swap_effective_ms": 27.03777984619141,
+      "speedup": 0.6604438107814837,
+      "decision": "RECOMPUTE"
+    },
+    {
+      "prefix_len": 2048,
+      "num_blocks": 8,
+      "kv_mb": 224.0,
+      "h2d_ms": 37.95403518676758,
+      "d2h_ms": 145.1795684814453,
+      "recompute_ms": 30.622861099243163,
+      "swap_effective_ms": 52.5219920349121,
+      "speedup": 0.5830483557989903,
+      "decision": "RECOMPUTE"
+    },
+    {
+      "prefix_len": 4096,
+      "num_blocks": 16,
+      "kv_mb": 448.0,
+      "h2d_ms": 68.5727752685547,
+      "d2h_ms": 263.40447387695315,
+      "recompute_ms": 67.14901885986328,
+      "swap_effective_ms": 94.96322265625001,
+      "speedup": 0.707105519185367,
+      "decision": "RECOMPUTE"
+    },
+    {
+      "prefix_len": 8192,
+      "num_blocks": 32,
+      "kv_mb": 896.0,
+      "h2d_ms": 130.6778106689453,
+      "d2h_ms": 514.0919006347656,
+      "recompute_ms": 161.3447052001953,
+      "swap_effective_ms": 182.13700073242188,
+      "speedup": 0.8858425501209795,
+      "decision": "RECOMPUTE"
+    },
+    {
+      "prefix_len": 12288,
+      "num_blocks": 48,
+      "kv_mb": 1344.0,
+      "h2d_ms": 193.9831512451172,
+      "d2h_ms": 749.0336669921875,
+      "recompute_ms": 292.8981628417969,
+      "swap_effective_ms": 268.93651794433595,
+      "speedup": 1.0890977732611995,
+      "decision": "SWAP"
+    },
+    {
+      "prefix_len": 16384,
+      "num_blocks": 64,
+      "kv_mb": 1792.0,
+      "h2d_ms": 69.9630142211914,
+      "d2h_ms": 71.2088394165039,
+      "recompute_ms": 453.5460144042969,
+      "swap_effective_ms": 77.13389816284179,
+      "speedup": 5.879983058120438,
+      "decision": "SWAP"
+    }
+  ],
+  "threshold_prefix_len": 256
+}
